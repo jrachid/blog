@@ -1,0 +1,29 @@
+---
+import { formatDate, type Post } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+}
+
+const { posts } = Astro.props;
+const DAY = 86_400_000;
+const times = posts.map((p) => p.data.pubDate.valueOf());
+const end = Math.max(Date.now(), ...times);
+const start = Math.min(end - 180 * DAY, ...times);
+const at = (t: number) => (((t - start) / (end - start)) * 94 + 3).toFixed(2);
+const ticks: Date[] = [];
+for (let d = new Date(Date.UTC(new Date(start).getUTCFullYear(), new Date(start).getUTCMonth() + 1, 1)); d.valueOf() <= end; d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1))) {
+	ticks.push(d);
+}
+const step = Math.max(1, Math.ceil(ticks.length / 8));
+const label = (d: Date) => d.toLocaleDateString('en-GB', { month: 'short', year: d.getUTCMonth() === 0 || ticks[0] === d ? 'numeric' : undefined, timeZone: 'UTC' });
+---
+
+<div class="map" role="img" aria-label={`Timeline of ${posts.length} posts, from ${formatDate(new Date(start))} to ${formatDate(new Date(end))}`}>
+	{ticks.filter((_, i) => i % step === 0).map((d) => <span class="map-tick" style={`left:${at(d.valueOf())}%`}>{label(d)}</span>)}
+	{posts.map((post, i) => (
+		<a class="map-post" href={`#post-${posts.length - i}`} style={`left:${at(post.data.pubDate.valueOf())}%`} title={post.data.title} tabindex="-1">
+			<span>{String(posts.length - i).padStart(2, '0')}</span>
+		</a>
+	))}
+</div>

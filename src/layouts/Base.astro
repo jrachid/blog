@@ -1,0 +1,48 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { AUTHOR_URL, SITE_TITLE, SOURCE_URL } from '../consts';
+import { url } from '../lib/posts';
+
+interface Props {
+	title: string;
+	description: string;
+	kind?: string;
+	canonical?: string;
+	type?: 'website' | 'article';
+	published?: Date;
+}
+
+const { kind, ...head } = Astro.props;
+const here = Astro.url.pathname;
+const nav = [
+	{ href: url(''), label: 'Writing', match: (p: string) => p === url('') },
+	{ href: url('tags'), label: 'Tags', match: (p: string) => p.startsWith(url('tags')) },
+	{ href: url('about'), label: 'About', match: (p: string) => p.startsWith(url('about')) },
+	{ href: url('rss.xml'), label: 'RSS', match: () => false },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead {...head} />
+	</head>
+	<body data-kind={kind}>
+		<a class="skip" href="#content">Skip to content</a>
+		<div class="page">
+			<header class="site-header">
+				<a class="wordmark" href={url('')}>{SITE_TITLE}<span class="slash"> / blog</span></a>
+				<nav class="site-nav" aria-label="Main">
+					{nav.map((item) => <a href={item.href} aria-current={item.match(here) ? 'page' : undefined}>{item.label}</a>)}
+				</nav>
+			</header>
+			<main id="content">
+				<slot />
+			</main>
+			<footer class="site-footer">
+				<span>© {new Date().getFullYear()} <a href={AUTHOR_URL}>{SITE_TITLE}</a></span>
+				<span><a href={SOURCE_URL}>source</a> · <a href={url('rss.xml')}>rss</a></span>
+			</footer>
+		</div>
+	</body>
+</html>

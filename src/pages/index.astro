@@ -1,0 +1,23 @@
+---
+import PageMap from '../components/PageMap.astro';
+import PostList from '../components/PostList.astro';
+import { KINDS, type Kind, SITE_DESCRIPTION, SITE_TAGLINE_BEFORE, SITE_TAGLINE_WORD, SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro">
+		<h1>{SITE_TAGLINE_BEFORE} <span class="carbon" data-text={SITE_TAGLINE_WORD}>{SITE_TAGLINE_WORD}</span>.</h1>
+		<p>{SITE_DESCRIPTION}</p>
+	</section>
+	<PageMap posts={posts} />
+	<ul class="legend" aria-label="Kinds of posts">
+		{(Object.keys(KINDS) as Kind[]).map((kind) => (
+			<li><span class="swatch" data-kind={kind} aria-hidden="true" />{KINDS[kind].label}: {KINDS[kind].hint}</li>
+		))}
+	</ul>
+	<PostList posts={posts} />
+</Base>

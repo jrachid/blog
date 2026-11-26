@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/posts';
+---
+
+<Base title="Not found" description="This page does not exist.">
+	<section class="intro">
+		<p class="kicker">404</p>
+		<h1>Nothing measured here.</h1>
+		<p><a href={url('')}>Back to the posts</a></p>
+	</section>
+</Base>

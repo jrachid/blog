@@ -1,0 +1,19 @@
+---
+import { AUTHOR_URL, SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="About" description={`About ${SITE_TITLE}.`}>
+	<section class="intro">
+		<p class="kicker">About</p>
+		<h1>{SITE_TITLE}</h1>
+	</section>
+	<div class="prose">
+		<p>Software engineer, working in Python, TypeScript and Kotlin.</p>
+		<p>
+			This blog keeps one rule: every number in a post comes from a script you can run again. The notes in the margin say which
+			script, on which version, with which data.
+		</p>
+		<p>Code: <a href={AUTHOR_URL}>github.com/jrachid</a>.</p>
+	</div>
+</Base>

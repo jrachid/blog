@@ -1,7 +1,0 @@
-certifi==2018.11.29
-Django==2.1.5
-django-taggit==0.22.2
-Markdown==2.6.11
-psycopg2==2.7.4
-psycopg2-binary==2.7.4
-pytz==2018.9

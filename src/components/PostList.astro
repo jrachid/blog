@@ -1,0 +1,32 @@
+---
+import { KINDS } from '../consts';
+import { formatDate, isoDate, type Post, postUrl } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+	numbered?: boolean;
+}
+
+const { posts, numbered = true } = Astro.props;
+---
+
+{posts.length === 0 ? (
+	<p class="empty">Nothing here yet.</p>
+) : (
+	<ol class="post-list" reversed>
+		{posts.map((post, i) => (
+			<li id={`post-${posts.length - i}`}>
+				<span class="num" aria-hidden="true">{numbered ? String(posts.length - i).padStart(2, '0') : '·'}</span>
+				<div>
+					<p class="kicker">
+						<span class="swatch" data-kind={post.data.kind} aria-hidden="true" />
+						<span class="kind">{KINDS[post.data.kind].label}</span> · <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+						{post.data.draft && <span class="draft-badge">draft</span>}
+					</p>
+					<h2><a href={postUrl(post)}>{post.data.title}</a></h2>
+					<p>{post.data.description}</p>
+				</div>
+			</li>
+		))}
+	</ol>
+)}

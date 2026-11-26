@@ -12,6 +12,7 @@ export function rehypeSidenotes() {
 			}
 		});
 		if (!footnoteSection) return;
+		const seen = new Set();
 		walk(tree, (node, parent) => {
 			if (node.tagName !== 'sup' || !parent) return;
 			const link = node.children?.find((c) => c.tagName === 'a' && c.properties?.dataFootnoteRef !== undefined);
@@ -19,11 +20,13 @@ export function rehypeSidenotes() {
 			const target = String(link.properties.href).replace(/^#/, '');
 			const number = textOf(link);
 			const id = `note-${number}`;
+			const first = !seen.has(id);
+			seen.add(id);
 			link.properties = { href: `#${id}`, class: 'note-ref', 'aria-describedby': id };
 			const note = {
 				type: 'element',
 				tagName: 'span',
-				properties: { className: ['sidenote'], id, role: 'note' },
+				properties: first ? { className: ['sidenote'], id, role: 'note' } : { className: ['sidenote'], role: 'note' },
 				children: [
 					{ type: 'element', tagName: 'span', properties: { className: ['sidenote-n'] }, children: [{ type: 'text', value: number }] },
 					{ type: 'text', value: ' ' },

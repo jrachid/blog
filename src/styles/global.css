@@ -649,6 +649,15 @@ h4 {
 	:root {
 		--text: 1.0625rem;
 	}
+	.prose table {
+		font-size: 0.8rem;
+	}
+	.prose :is(td, th) {
+		padding-right: 0.4rem;
+	}
+	.prose td:is([align='right'], [style*='right']) {
+		white-space: normal;
+	}
 	.prevnext {
 		grid-template-columns: 1fr;
 	}
